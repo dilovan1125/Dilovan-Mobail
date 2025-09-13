@@ -158,6 +158,7 @@ function App() {
             <Route path="/profit" element={<ProfitPage />} />
           </Routes>
         </main>
+        <Toaster />
       </Router>
     </div>
   );
