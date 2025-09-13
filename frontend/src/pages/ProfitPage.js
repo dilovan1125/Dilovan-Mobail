@@ -51,20 +51,20 @@ const ProfitPage = () => {
       setTodaySales(todayResponse.data);
     } catch (error) {
       console.error('Error fetching profit data:', error);
-      toast.error('Failed to fetch profit data');
+      toast.error('فشل في تحميل بيانات الأرباح');
     } finally {
       setLoading(false);
     }
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString();
+    return new Date(dateString).toLocaleDateString('ar-SA');
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('ar-SA', {
       style: 'currency',
-      currency: 'USD'
+      currency: 'SAR'
     }).format(amount);
   };
 
@@ -95,7 +95,7 @@ const ProfitPage = () => {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="spinner"></div>
-        <span className="ml-3 text-gray-600">Loading profit data...</span>
+        <span className="mr-3 text-gray-600">جاري تحميل بيانات الأرباح...</span>
       </div>
     );
   }
@@ -105,8 +105,8 @@ const ProfitPage = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Profit Analysis</h1>
-          <p className="text-gray-600 mt-1">Track your business profitability and financial performance</p>
+          <h1 className="text-3xl font-bold text-gray-900">تحليل الأرباح</h1>
+          <p className="text-gray-600 mt-1">تتبع ربحية أعمالك والأداء المالي</p>
         </div>
       </div>
 
@@ -116,9 +116,9 @@ const ProfitPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Revenue</p>
+                <p className="text-sm font-medium text-gray-600">إجمالي الإيرادات</p>
                 <p className="text-2xl font-bold text-blue-600">
-                  {formatCurrency(profitData.total_revenue)}
+                  {profitData.total_revenue.toFixed(2)} ريال
                 </p>
               </div>
               <DollarSign className="h-8 w-8 text-blue-600" />
@@ -130,9 +130,9 @@ const ProfitPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Cost</p>
+                <p className="text-sm font-medium text-gray-600">إجمالي التكلفة</p>
                 <p className="text-2xl font-bold text-orange-600">
-                  {formatCurrency(profitData.total_cost)}
+                  {profitData.total_cost.toFixed(2)} ريال
                 </p>
               </div>
               <Package className="h-8 w-8 text-orange-600" />
@@ -144,9 +144,9 @@ const ProfitPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Net Profit</p>
+                <p className="text-sm font-medium text-gray-600">صافي الربح</p>
                 <p className={`text-2xl font-bold ${getProfitColor(profitData.total_profit)}`}>
-                  {formatCurrency(profitData.total_profit)}
+                  {profitData.total_profit.toFixed(2)} ريال
                 </p>
               </div>
               <TrendingUp className={`h-8 w-8 ${getProfitColor(profitData.total_profit).replace('text-', 'text-')}`} />
@@ -158,7 +158,7 @@ const ProfitPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Profit Margin</p>
+                <p className="text-sm font-medium text-gray-600">هامش الربح</p>
                 <p className={`text-2xl font-bold ${getProfitColor(profitData.profit_margin)}`}>
                   {profitData.profit_margin.toFixed(1)}%
                 </p>
@@ -177,34 +177,34 @@ const ProfitPage = () => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              Today's Performance
+              أداء اليوم
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-blue-600 font-medium">Revenue</p>
+                <p className="text-sm text-blue-600 font-medium">الإيرادات</p>
                 <p className="text-xl font-bold text-blue-700">
-                  {formatCurrency(todaySales.total_amount)}
+                  {todaySales.total_amount.toFixed(2)} ريال
                 </p>
               </div>
               <div className="bg-green-50 p-4 rounded-lg">
-                <p className="text-sm text-green-600 font-medium">Est. Profit</p>
+                <p className="text-sm text-green-600 font-medium">الربح المقدر</p>
                 <p className="text-xl font-bold text-green-700">
-                  {formatCurrency(todayProfitData.profit)}
+                  {todayProfitData.profit.toFixed(2)} ريال
                 </p>
               </div>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-gray-50 p-4 rounded-lg">
-                <p className="text-sm text-gray-600 font-medium">Sales Count</p>
+                <p className="text-sm text-gray-600 font-medium">عدد المبيعات</p>
                 <p className="text-xl font-bold text-gray-700">{todaySales.total_sales}</p>
               </div>
               <div className="bg-orange-50 p-4 rounded-lg">
-                <p className="text-sm text-orange-600 font-medium">Est. Cost</p>
+                <p className="text-sm text-orange-600 font-medium">التكلفة المقدرة</p>
                 <p className="text-xl font-bold text-orange-700">
-                  {formatCurrency(todayProfitData.cost)}
+                  {todayProfitData.cost.toFixed(2)} ريال
                 </p>
               </div>
             </div>
@@ -215,38 +215,38 @@ const ProfitPage = () => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="w-5 h-5" />
-              Profit Insights
+              رؤى الأرباح
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Profit Status</span>
+                <span className="text-sm font-medium">حالة الربح</span>
                 <Badge variant={profitData.total_profit > 0 ? "default" : "destructive"}>
-                  {profitData.total_profit > 0 ? "Profitable" : "Loss"}
+                  {profitData.total_profit > 0 ? "مربح" : "خسارة"}
                 </Badge>
               </div>
               
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Margin Health</span>
+                <span className="text-sm font-medium">صحة الهامش</span>
                 <Badge variant={
                   profitData.profit_margin >= 20 ? "default" :
                   profitData.profit_margin >= 10 ? "secondary" : "destructive"
                 }>
-                  {profitData.profit_margin >= 20 ? "Excellent" :
-                   profitData.profit_margin >= 10 ? "Good" : "Needs Improvement"}
+                  {profitData.profit_margin >= 20 ? "ممتاز" :
+                   profitData.profit_margin >= 10 ? "جيد" : "يحتاج تحسين"}
                 </Badge>
               </div>
               
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Total Sales</span>
-                <span className="font-semibold">{sales.length} transactions</span>
+                <span className="text-sm font-medium">إجمالي المبيعات</span>
+                <span className="font-semibold">{sales.length} معاملة</span>
               </div>
               
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Avg. Sale Value</span>
+                <span className="text-sm font-medium">متوسط قيمة البيع</span>
                 <span className="font-semibold">
-                  {formatCurrency(sales.length > 0 ? profitData.total_revenue / sales.length : 0)}
+                  {(sales.length > 0 ? profitData.total_revenue / sales.length : 0).toFixed(2)} ريال
                 </span>
               </div>
             </div>
@@ -259,26 +259,26 @@ const ProfitPage = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ShoppingCart className="w-5 h-5" />
-            Recent Sales Performance
+            أداء المبيعات الأخيرة
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {sales.length === 0 ? (
             <div className="p-12 text-center">
               <ShoppingCart className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No sales data</h3>
-              <p className="text-gray-600">Start making sales to see profit analysis</p>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">لا توجد بيانات مبيعات</h3>
+              <p className="text-gray-600">ابدأ بالمبيعات لرؤية تحليل الأرباح</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Revenue</th>
-                    <th>Date</th>
-                    <th>Status</th>
+                    <th>المنتج</th>
+                    <th>الكمية</th>
+                    <th>الإيرادات</th>
+                    <th>التاريخ</th>
+                    <th>الحالة</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -287,13 +287,13 @@ const ProfitPage = () => {
                       <td className="font-medium">{sale.product_name}</td>
                       <td>{sale.quantity_sold}</td>
                       <td className="font-semibold text-green-600">
-                        {formatCurrency(sale.total_amount)}
+                        {sale.total_amount.toFixed(2)} ريال
                       </td>
                       <td className="text-sm text-gray-600">
                         {formatDate(sale.timestamp)}
                       </td>
                       <td>
-                        <Badge variant="default">Completed</Badge>
+                        <Badge variant="default">مكتملة</Badge>
                       </td>
                     </tr>
                   ))}
@@ -309,36 +309,36 @@ const ProfitPage = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5" />
-            Profit Optimization Tips
+            نصائح تحسين الأرباح
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 bg-blue-50 rounded-lg">
-              <h3 className="font-semibold text-blue-900 mb-2">Increase Margins</h3>
+              <h3 className="font-semibold text-blue-900 mb-2">زيادة الهوامش</h3>
               <p className="text-sm text-blue-700">
-                Review your cost prices and consider negotiating with suppliers to improve profit margins.
+                راجع أسعار التكلفة وفكر في التفاوض مع الموردين لتحسين هوامش الربح.
               </p>
             </div>
             
             <div className="p-4 bg-green-50 rounded-lg">
-              <h3 className="font-semibold text-green-900 mb-2">Monitor Inventory</h3>
+              <h3 className="font-semibold text-green-900 mb-2">مراقبة المخزون</h3>
               <p className="text-sm text-green-700">
-                Focus on high-margin products and reduce investment in low-performing items.
+                ركز على المنتجات عالية الهامش وقلل الاستثمار في العناصر ضعيفة الأداء.
               </p>
             </div>
             
             <div className="p-4 bg-orange-50 rounded-lg">
-              <h3 className="font-semibold text-orange-900 mb-2">Track Trends</h3>
+              <h3 className="font-semibold text-orange-900 mb-2">تتبع الاتجاهات</h3>
               <p className="text-sm text-orange-700">
-                Analyze sales patterns to optimize pricing and inventory management strategies.
+                حلل أنماط المبيعات لتحسين استراتيجيات التسعير وإدارة المخزون.
               </p>
             </div>
             
             <div className="p-4 bg-purple-50 rounded-lg">
-              <h3 className="font-semibold text-purple-900 mb-2">Reduce Waste</h3>
+              <h3 className="font-semibold text-purple-900 mb-2">تقليل الهدر</h3>
               <p className="text-sm text-purple-700">
-                Monitor expiring products and implement better stock rotation to minimize losses.
+                راقب المنتجات المنتهية الصلاحية وطبق دوران أفضل للمخزون لتقليل الخسائر.
               </p>
             </div>
           </div>
