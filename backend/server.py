@@ -96,9 +96,21 @@ class Record(BaseModel):
 
 # Helper function to broadcast updates
 async def broadcast_update(update_type: str, data: dict):
+    # Convert datetime objects to ISO format strings for JSON serialization
+    def convert_datetime(obj):
+        if isinstance(obj, dict):
+            return {k: convert_datetime(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [convert_datetime(item) for item in obj]
+        elif isinstance(obj, datetime):
+            return obj.isoformat()
+        else:
+            return obj
+    
+    serializable_data = convert_datetime(data)
     message = json.dumps({
         "type": update_type,
-        "data": data,
+        "data": serializable_data,
         "timestamp": datetime.now(timezone.utc).isoformat()
     })
     await manager.broadcast(message)
