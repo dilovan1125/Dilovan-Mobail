@@ -55,7 +55,7 @@ const ProductsPage = () => {
       setProducts(response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
-      toast.error('Failed to fetch products');
+      toast.error('فشل في تحميل المنتجات');
     } finally {
       setLoading(false);
     }
@@ -65,7 +65,7 @@ const ProductsPage = () => {
     e.preventDefault();
     
     if (!formData.name || !formData.cost_price || !formData.selling_price || !formData.quantity) {
-      toast.error('Please fill in all required fields');
+      toast.error('يرجى ملء جميع الحقول المطلوبة');
       return;
     }
 
@@ -80,11 +80,11 @@ const ProductsPage = () => {
 
       if (editingProduct) {
         await axios.put(`${API}/products/${editingProduct.id}`, productData);
-        toast.success('Product updated successfully');
+        toast.success('تم تحديث المنتج بنجاح');
         setIsEditDialogOpen(false);
       } else {
         await axios.post(`${API}/products`, productData);
-        toast.success('Product added successfully');
+        toast.success('تم إضافة المنتج بنجاح');
         setIsAddDialogOpen(false);
       }
 
@@ -92,7 +92,7 @@ const ProductsPage = () => {
       fetchProducts();
     } catch (error) {
       console.error('Error saving product:', error);
-      toast.error(error.response?.data?.detail || 'Failed to save product');
+      toast.error(error.response?.data?.detail || 'فشل في حفظ المنتج');
     }
   };
 
@@ -109,17 +109,17 @@ const ProductsPage = () => {
   };
 
   const handleDelete = async (productId) => {
-    if (!window.confirm('Are you sure you want to delete this product?')) {
+    if (!window.confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
       return;
     }
 
     try {
       await axios.delete(`${API}/products/${productId}`);
-      toast.success('Product deleted successfully');
+      toast.success('تم حذف المنتج بنجاح');
       fetchProducts();
     } catch (error) {
       console.error('Error deleting product:', error);
-      toast.error('Failed to delete product');
+      toast.error('فشل في حذف المنتج');
     }
   };
 
@@ -156,29 +156,29 @@ const ProductsPage = () => {
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Product Name *</Label>
+            <Label htmlFor="name">اسم المنتج *</Label>
             <Input
               id="name"
               value={formData.name}
               onChange={(e) => setFormData({...formData, name: e.target.value})}
-              placeholder="Enter product name"
+              placeholder="أدخل اسم المنتج"
               required
             />
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="barcode">Barcode</Label>
+            <Label htmlFor="barcode">الباركود</Label>
             <Input
               id="barcode"
               value={formData.barcode}
               onChange={(e) => setFormData({...formData, barcode: e.target.value})}
-              placeholder="Enter barcode (optional)"
+              placeholder="أدخل الباركود (اختياري)"
             />
           </div>
           
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="cost_price">Cost Price *</Label>
+              <Label htmlFor="cost_price">سعر التكلفة *</Label>
               <Input
                 id="cost_price"
                 type="number"
@@ -192,7 +192,7 @@ const ProductsPage = () => {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="selling_price">Selling Price *</Label>
+              <Label htmlFor="selling_price">سعر البيع *</Label>
               <Input
                 id="selling_price"
                 type="number"
@@ -207,19 +207,19 @@ const ProductsPage = () => {
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="quantity">Quantity *</Label>
+            <Label htmlFor="quantity">الكمية *</Label>
             <Input
               id="quantity"
               type="number"
               min="0"
               value={formData.quantity}
               onChange={(e) => setFormData({...formData, quantity: e.target.value})}
-              placeholder="Enter quantity"
+              placeholder="أدخل الكمية"
               required
             />
           </div>
           
-          <div className="flex justify-end space-x-2 pt-4">
+          <div className="flex justify-end space-x-reverse space-x-2 pt-4">
             <Button
               type="button"
               variant="outline"
@@ -228,10 +228,10 @@ const ProductsPage = () => {
                 resetForm();
               }}
             >
-              Cancel
+              إلغاء
             </Button>
             <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700">
-              {editingProduct ? 'Update Product' : 'Add Product'}
+              {editingProduct ? 'تحديث المنتج' : 'إضافة المنتج'}
             </Button>
           </div>
         </form>
@@ -243,7 +243,7 @@ const ProductsPage = () => {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="spinner"></div>
-        <span className="ml-3 text-gray-600">Loading products...</span>
+        <span className="mr-3 text-gray-600">جاري تحميل المنتجات...</span>
       </div>
     );
   }
@@ -251,17 +251,17 @@ const ProductsPage = () => {
   return (
     <div className="space-y-6 fade-in">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Products</h1>
-          <p className="text-gray-600 mt-1">Manage your inventory and product catalog</p>
+          <h1 className="text-3xl font-bold text-gray-900">المنتجات</h1>
+          <p className="text-gray-600 mt-1">إدارة المخزون وكتالوج المنتجات</p>
         </div>
         
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-indigo-600 hover:bg-indigo-700">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Product
+            <Button className="bg-indigo-600 hover:bg-indigo-700 mobile-btn">
+              <Plus className="w-4 h-4 ml-2" />
+              إضافة منتج
             </Button>
           </DialogTrigger>
         </Dialog>
@@ -271,12 +271,12 @@ const ProductsPage = () => {
       <Card>
         <CardContent className="p-4">
           <div className="relative">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+            <Search className="absolute right-3 top-3 h-4 w-4 text-gray-400" />
             <Input
-              placeholder="Search products by name or barcode..."
+              placeholder="البحث في المنتجات بالاسم أو الباركود..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
+              className="pr-10"
             />
           </div>
         </CardContent>
@@ -288,7 +288,7 @@ const ProductsPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Products</p>
+                <p className="text-sm font-medium text-gray-600">إجمالي المنتجات</p>
                 <p className="text-2xl font-bold text-gray-900">{products.length}</p>
               </div>
               <Package className="h-8 w-8 text-indigo-600" />
@@ -300,7 +300,7 @@ const ProductsPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Low Stock Items</p>
+                <p className="text-sm font-medium text-gray-600">منتجات منخفضة المخزون</p>
                 <p className="text-2xl font-bold text-red-600">
                   {products.filter(p => p.quantity <= 5).length}
                 </p>
@@ -314,9 +314,9 @@ const ProductsPage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Value</p>
+                <p className="text-sm font-medium text-gray-600">إجمالي القيمة</p>
                 <p className="text-2xl font-bold text-green-600">
-                  ${products.reduce((sum, p) => sum + (p.selling_price * p.quantity), 0).toFixed(2)}
+                  {products.reduce((sum, p) => sum + (p.selling_price * p.quantity), 0).toFixed(2)} ريال
                 </p>
               </div>
               <DollarSign className="h-8 w-8 text-green-600" />
@@ -331,7 +331,7 @@ const ProductsPage = () => {
           <div key={product.id} className="product-card slide-in">
             <div className="flex justify-between items-start mb-3">
               <h3 className="font-semibold text-gray-900 text-lg">{product.name}</h3>
-              <div className="flex space-x-2">
+              <div className="flex space-x-reverse space-x-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -352,22 +352,22 @@ const ProductsPage = () => {
             </div>
             
             {product.barcode && (
-              <p className="text-sm text-gray-500 mb-2">Barcode: {product.barcode}</p>
+              <p className="text-sm text-gray-500 mb-2">الباركود: {product.barcode}</p>
             )}
             
             <div className="space-y-2">
               <div className="flex justify-between">
-                <span className="text-sm text-gray-600">Cost Price:</span>
-                <span className="font-medium">${product.cost_price.toFixed(2)}</span>
+                <span className="text-sm text-gray-600">سعر التكلفة:</span>
+                <span className="font-medium">{product.cost_price.toFixed(2)} ريال</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-gray-600">Selling Price:</span>
-                <span className="font-medium text-green-600">${product.selling_price.toFixed(2)}</span>
+                <span className="text-sm text-gray-600">سعر البيع:</span>
+                <span className="font-medium text-green-600">{product.selling_price.toFixed(2)} ريال</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-600">Stock:</span>
+                <span className="text-sm text-gray-600">المخزون:</span>
                 <span className={`quantity-badge ${getQuantityBadgeClass(product.quantity)}`}>
-                  {product.quantity} units
+                  {product.quantity} قطعة
                 </span>
               </div>
             </div>
@@ -379,17 +379,17 @@ const ProductsPage = () => {
         <Card>
           <CardContent className="p-12 text-center">
             <Package className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No products found</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">لا توجد منتجات</h3>
             <p className="text-gray-600 mb-4">
-              {searchTerm ? 'Try adjusting your search terms' : 'Get started by adding your first product'}
+              {searchTerm ? 'جرب تعديل مصطلحات البحث' : 'ابدأ بإضافة منتجك الأول'}
             </p>
             {!searchTerm && (
               <Button 
                 onClick={() => setIsAddDialogOpen(true)}
                 className="bg-indigo-600 hover:bg-indigo-700"
               >
-                <Plus className="w-4 h-4 mr-2" />
-                Add Your First Product
+                <Plus className="w-4 h-4 ml-2" />
+                إضافة منتجك الأول
               </Button>
             )}
           </CardContent>
@@ -400,13 +400,13 @@ const ProductsPage = () => {
       <ProductDialog
         isOpen={isAddDialogOpen}
         setIsOpen={setIsAddDialogOpen}
-        title="Add New Product"
+        title="إضافة منتج جديد"
       />
       
       <ProductDialog
         isOpen={isEditDialogOpen}
         setIsOpen={setIsEditDialogOpen}
-        title="Edit Product"
+        title="تعديل المنتج"
       />
     </div>
   );
