@@ -18,10 +18,10 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const navItems = [
-    { path: '/', label: 'Products', icon: Package },
-    { path: '/sales', label: 'Sales', icon: ShoppingCart },
-    { path: '/records', label: 'Records', icon: FileText },
-    { path: '/profit', label: 'Profit', icon: TrendingUp },
+    { path: '/', label: 'المنتجات', icon: Package },
+    { path: '/sales', label: 'المبيعات', icon: ShoppingCart },
+    { path: '/records', label: 'السجلات', icon: FileText },
+    { path: '/profit', label: 'الأرباح', icon: TrendingUp },
   ];
 
   return (
@@ -30,12 +30,12 @@ const Navigation = () => {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-indigo-600">QuickSync POS</h1>
+              <h1 className="text-2xl font-bold text-indigo-600">كوين سينك</h1>
             </div>
           </div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-reverse space-x-8">
             {navItems.map(({ path, label, icon: Icon }) => (
               <Link
                 key={path}
@@ -46,7 +46,7 @@ const Navigation = () => {
                     : 'text-gray-600 hover:text-indigo-600 hover:bg-gray-100'
                 }`}
               >
-                <Icon className="w-4 h-4 mr-2" />
+                <Icon className="w-4 h-4 ml-2" />
                 {label}
               </Link>
             ))}
@@ -78,7 +78,7 @@ const Navigation = () => {
                       : 'text-gray-600 hover:text-indigo-600 hover:bg-gray-100'
                   }`}
                 >
-                  <Icon className="w-5 h-5 mr-3" />
+                  <Icon className="w-5 h-5 ml-3" />
                   {label}
                 </Link>
               ))}
@@ -94,6 +94,10 @@ function App() {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
+    // Set document direction to RTL
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+    
     // Initialize WebSocket connection
     const initWebSocket = () => {
       try {
@@ -137,17 +141,17 @@ function App() {
   }, []);
 
   return (
-    <div className="App min-h-screen bg-gray-50">
+    <div className="App min-h-screen bg-gray-50" dir="rtl">
       <Router>
         <Navigation />
         
         {/* Connection Status */}
-        <div className={`fixed top-4 right-4 z-50 px-3 py-1 rounded-full text-xs font-medium ${
+        <div className={`fixed top-4 left-4 z-50 px-3 py-1 rounded-full text-xs font-medium ${
           isConnected 
             ? 'bg-green-100 text-green-800 border border-green-200' 
             : 'bg-red-100 text-red-800 border border-red-200'
         }`}>
-          {isConnected ? '● Connected' : '● Disconnected'}
+          {isConnected ? '● متصل' : '● غير متصل'}
         </div>
 
         <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
