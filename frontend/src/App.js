@@ -6,6 +6,7 @@ import SalesPage from './pages/SalesPage';
 import RecordsPage from './pages/RecordsPage';
 import ProfitPage from './pages/ProfitPage';
 import { Package, ShoppingCart, FileText, TrendingUp, Menu } from 'lucide-react';
+import { Toaster } from './components/ui/toaster';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
